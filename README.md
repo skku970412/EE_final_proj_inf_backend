@@ -15,10 +15,16 @@
 python -m venv venv
 source venv/bin/activate
 python -m pip install -r requirements.txt -r ai/requirements.txt
-bash scripts/run_all.sh
+python -m uvicorn ai.app.main:app --port 8001
 ```
 
-새 터미널에서 저장소 루트로 이동해 두 서버를 각각 확인합니다.
+두 번째 터미널에서 저장소 루트로 이동해 프록시를 시작합니다.
+
+```sh
+venv/bin/python -m uvicorn backend.app:app --port 8000
+```
+
+세 번째 터미널에서 두 서버의 상태를 조회하고 테스트 이미지를 보냅니다. 두 서버를 따로 실행하면 어느 단계에서 응답이 지연되는지 각 터미널의 로그로 구분할 수 있습니다.
 
 ```sh
 curl http://127.0.0.1:8001/healthz
